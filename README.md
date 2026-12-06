@@ -35,7 +35,7 @@ The dataset includes translations and commentaries in different languages, such 
 
 **Bhagavad Gita API:**
 
-In addition to the dataset, an API named the Bhagavad Gita API has been developed to provide easy access to the Bhagavad Gita's verses, translations, and commentaries. This API allows developers and enthusiasts to access the teachings of the Bhagavad Gita programmatically. The API can be accessed at [https://vedicscriptures.github.io/](https://vedicscriptures.github.io/).
+In addition to the dataset, an API named the Bhagavad Gita API has been developed to provide easy access to the Bhagavad Gita's verses, translations, and commentaries. This API allows developers and enthusiasts to access the teachings of the Bhagavad Gita programmatically. Browse [all chapters](https://vedicscriptures.github.io/bhagavad-gita/), open [chapter 1](https://vedicscriptures.github.io/bhagavad-gita/1/) or read [chapter 1, verse 1](https://vedicscriptures.github.io/bhagavad-gita/1/1/). The [API reference](https://vedicscriptures.github.io/docs/bhagavad-gita/) explains the fields.
 
 **API Source Code:**
 
