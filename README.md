@@ -66,3 +66,7 @@ Support this project by becoming a sponsor. Your logo will show up here with a l
 <!-- prettier-ignore-end -->
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
+
+## Regenerating IAST
+
+Each verse and colophon has an `iast` field derived from `slok`. The chapter records have `name_iast`. After importing Sanskrit, run `python scripts/update_iast.py ../bhagavad-gita` from a sibling website checkout with `indic-transliteration==2.3.110` installed. Add `--check` to verify every field against its source. [Generator and conventions](https://github.com/vedicscriptures/vedicscriptures.github.io#languages-and-translation-editions)
