@@ -15,27 +15,27 @@ curl -fsSL https://vedicscriptures.github.io/bhagavad-gita/1/1/
 ## Translation and commentary authors
 
 - Swami Tejomayananda
-- Swami Sivananda
+- Swami Sivananda — *The Bhagavad Gita*
 - Shri Purohit Swami
 - Swami Chinmayananda
 - Dr. S. Sankaranarayan
-- Swami Adidevananda
-- Swami Gambirananda
-- Shri Madhavacharya
+- Swami Adidevananda — *Śrī Rāmānuja Gītā Bhāṣya*, English translation of Rāmānuja’s commentary
+- Swami Gambirananda — *Bhagavad Gita with the Commentary of Sankaracarya*, English translation
+- Shri Madhavacharya — *Gītā Tātparya Nirṇaya*
 - Shri Anandgiri
-- Swami Ramsukhdas
-- Shri Ramanuja
-- Shri Abhinav Gupta
-- Shri Shankaracharya
+- Swami Ramsukhdas — *Śrīmad Bhagavadgītā — Sādhaka Sañjīvanī*
+- Shri Ramanuja — *Gītābhāṣya*
+- Shri Abhinav Gupta — *Gītārthasaṅgraha*
+- Shri Shankaracharya — *Bhagavadgītābhāṣya*
 - Shri Jayatritha
 - Shri Vallabhacharya
-- Shri M. Saraswati
+- Shri M. Saraswati — *Gūḍhārthadīpikā*
 - Shri Shridhara Swami
 - Shri Dhanpati
 - Vedantadeshika
 - Shri Purushottamji
 - Shri Neelkanth
-- A.C. Bhaktivedanta Swami Prabhupada
+- A.C. Bhaktivedanta Swami Prabhupada — *Bhagavad-gītā As It Is*
 
 ## Files and reuse
 
