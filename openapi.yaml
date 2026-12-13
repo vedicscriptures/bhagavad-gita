@@ -54,12 +54,15 @@ paths:
           description: Chapter number.
           schema:
             type: integer
+            minimum: 1
+            maximum: 18
         - name: sl
           in: path
           required: true
-          description: Verse number in the chapter.
+          description: Verse number in the chapter. Each chapter also has a closing colophon at verses_count + 1.
           schema:
             type: integer
+            minimum: 1
       responses:
         '200':
           description: The requested slok record.
