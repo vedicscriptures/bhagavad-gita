@@ -20,6 +20,28 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Chapter'
+  /{ch}/:
+    get:
+      operationId: getChapter
+      summary: Retrieve details of a chapter
+      parameters:
+        - name: ch
+          in: path
+          required: true
+          description: Chapter number.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 18
+      responses:
+        '200':
+          description: The requested chapter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+        '404':
+          description: The requested chapter was not found.
   /{ch}/{sl}/:
     get:
       operationId: getSlok

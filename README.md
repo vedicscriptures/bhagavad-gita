@@ -14,8 +14,9 @@ curl -fsSL https://vedicscriptures.github.io/bhagavad-gita/1/1/
 
 ## Validating the OpenAPI contract
 
-Install the checker dependencies and validate the OpenAPI document against all
-chapter and slok JSON files:
+Install the checker dependencies to validate the OpenAPI document and the
+declared 200 JSON response schema for each route. The checker uses every chapter
+and slok record, including the complete chapter list as a single payload.
 
 ```sh
 python -m pip install -r TOOLS/requirements-openapi.txt

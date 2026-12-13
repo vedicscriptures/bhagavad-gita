@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Validate the OpenAPI document and repository records against its schemas."""
 
-import copy
 import json
 import sys
 from pathlib import Path
@@ -22,6 +21,10 @@ except ImportError as error:
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_REPORTED_ERRORS = 50
+CHAPTERS_PATH = "/"
+CHAPTER_PATH = "/{ch}/"
+SLOK_PATH = "/{ch}/{sl}/"
+RESPONSE_PATHS = (CHAPTERS_PATH, CHAPTER_PATH, SLOK_PATH)
 
 
 def resolve_schema_references(schema, spec, reference_stack=()):
@@ -92,51 +95,55 @@ def main():
             print(f"  - {error.message}", file=sys.stderr)
         return 1
 
-    components = spec.get("components", {}).get("schemas", {})
+    paths = spec["paths"]
+    if set(paths) != set(RESPONSE_PATHS):
+        print(f"{spec_path}: expected response fixtures for {', '.join(RESPONSE_PATHS)}",
+              file=sys.stderr)
+        return 1
+
     validators = {}
-    for schema_name in ("Chapter", "Slok"):
-        schema = components.get(schema_name)
-        if schema is None:
-            print(
-                f"{spec_path}: missing components.schemas.{schema_name}",
-                file=sys.stderr,
-            )
+    for path in RESPONSE_PATHS:
+        try:
+            schema = paths[path]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+            validators[path] = OAS30Validator(resolve_schema_references(schema, spec))
+        except (KeyError, ValueError) as error:
+            print(f"{spec_path}: GET {path} has an invalid or missing 200 JSON schema: {error}",
+                  file=sys.stderr)
             return 1
-        strict_schema = resolve_schema_references(copy.deepcopy(schema), spec)
-        validators[schema_name] = OAS30Validator(strict_schema)
 
     errors = []
     total_errors = 0
-    validated_records = {"Chapter": 0, "Slok": 0}
+    records = {CHAPTER_PATH: [], SLOK_PATH: []}
 
-    for directory, schema_name in (("chapter", "Chapter"), ("slok", "Slok")):
+    def report_error(message):
+        nonlocal total_errors
+        total_errors += 1
+        if len(errors) < MAX_REPORTED_ERRORS:
+            errors.append(message)
+
+    for directory, path in (("chapter", CHAPTER_PATH), ("slok", SLOK_PATH)):
         data_files = sorted((ROOT / directory).glob("*.json"))
         if not data_files:
-            errors.append(f"{directory}/: no JSON data files found")
-            total_errors += 1
-            continue
-
+            report_error(f"{directory}/: no JSON data files found")
         for data_file in data_files:
             try:
                 record = json.loads(data_file.read_text(encoding="utf-8"))
             except json.JSONDecodeError as error:
-                total_errors += 1
-                if len(errors) < MAX_REPORTED_ERRORS:
-                    errors.append(
-                        f"{data_file.relative_to(ROOT)}:{error.lineno}:"
-                        f"{error.colno}: invalid JSON: {error.msg}"
-                    )
+                report_error(f"{data_file.relative_to(ROOT)}:{error.lineno}:"
+                             f"{error.colno}: invalid JSON: {error.msg}")
                 continue
+            records[path].append((str(data_file.relative_to(ROOT)), record))
 
-            validated_records[schema_name] += 1
-            for error in validators[schema_name].iter_errors(record):
-                total_errors += 1
-                if len(errors) < MAX_REPORTED_ERRORS:
-                    errors.append(
-                        f"{data_file.relative_to(ROOT)}:"
-                        f"{format_error_path(error.absolute_path)}: "
-                        f"{error.message}"
-                    )
+    def validate_response(path, source, payload):
+        for error in validators[path].iter_errors(payload):
+            report_error(f"GET {path} ({source}): {format_error_path(error.absolute_path)}: "
+                         f"{error.message}")
+
+    for path, entries in records.items():
+        for source, record in entries:
+            validate_response(path, source, record)
+    validate_response(CHAPTERS_PATH, "chapter/ collection",
+                      [record for _, record in records[CHAPTER_PATH]])
 
     if errors:
         print(f"OpenAPI data validation failed with {total_errors} error(s):")
@@ -147,9 +154,8 @@ def main():
         return 1
 
     print(
-        "OpenAPI spec is valid; validated "
-        f"{validated_records['Chapter']} chapter and "
-        f"{validated_records['Slok']} slok records."
+        "OpenAPI spec is valid; validated all three 200 JSON responses using "
+        f"{len(records[CHAPTER_PATH])} chapter and {len(records[SLOK_PATH])} slok records."
     )
     return 0
 
