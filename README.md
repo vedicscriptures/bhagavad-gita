@@ -12,6 +12,21 @@ Bhagavad Gita in 18 chapters, with Sanskrit, IAST and author-attributed Hindi an
 curl -fsSL https://vedicscriptures.github.io/bhagavad-gita/1/1/
 ```
 
+## Validating the OpenAPI contract
+
+Install the checker dependencies to validate the OpenAPI document and the
+declared 200 JSON response schema for each route. The checker uses every chapter
+and slok record, including the complete chapter list as a single payload.
+
+```sh
+python -m pip install -r TOOLS/requirements-openapi.txt
+python -m TOOLS.validate_openapi
+```
+
+The same check runs in GitHub Actions on pull requests and pushes to `main`.
+It reports schema/data drift but does not modify the OpenAPI file; update
+`openapi.yaml` manually and rerun the check.
+
 ## Translation and commentary authors
 
 - Swami Tejomayananda

@@ -1,0 +1,422 @@
+openapi: 3.0.3
+info:
+  title: Bhagavad Gita API
+  description: Retrieve chapter details and individual slok records from the Bhagavad Gita API.
+  version: 1.0.0
+servers:
+  - url: https://vedicscriptures.github.io/bhagavad-gita
+paths:
+  /:
+    get:
+      operationId: getChapters
+      summary: Retrieve details of all chapters
+      description: Retrieve details of all chapters in Shreemad Bhagavad Gita.
+      responses:
+        '200':
+          description: A list of chapters.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Chapter'
+  /{ch}/:
+    get:
+      operationId: getChapter
+      summary: Retrieve details of a chapter
+      parameters:
+        - name: ch
+          in: path
+          required: true
+          description: Chapter number.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 18
+      responses:
+        '200':
+          description: The requested chapter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+        '404':
+          description: The requested chapter was not found.
+  /{ch}/{sl}/:
+    get:
+      operationId: getSlok
+      summary: Retrieve a specific slok and chapter
+      description: Retrieve a specific slok and chapter from Shreemad Bhagavad Gita.
+      parameters:
+        - name: ch
+          in: path
+          required: true
+          description: Chapter number.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 18
+        - name: sl
+          in: path
+          required: true
+          description: Verse number in the chapter. Each chapter also has a closing colophon at verses_count + 1.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: The requested slok record.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slok'
+        '404':
+          description: The requested chapter or slok was not found.
+components:
+  schemas:
+    Chapter:
+      type: object
+      properties:
+        chapter_number:
+          type: integer
+          description: Number of the chapter.
+        verses_count:
+          type: integer
+          description: Total number of verses in the chapter.
+        name:
+          type: string
+          description: Name of the chapter.
+        translation:
+          type: string
+          description: Translation of the chapter name.
+        transliteration:
+          type: string
+          description: Transliteration of the chapter name.
+        name_iast:
+          type: string
+          description: IAST transliteration of the chapter name.
+        meaning:
+          type: object
+          properties:
+            en:
+              type: string
+              description: Meaning of the chapter name in English.
+            hi:
+              type: string
+              description: Meaning of the chapter name in Hindi.
+          required:
+            - en
+            - hi
+        summary:
+          type: object
+          properties:
+            en:
+              type: string
+              description: Chapter summary in English.
+            hi:
+              type: string
+              description: Chapter summary in Hindi.
+          required:
+            - en
+            - hi
+      required:
+        - chapter_number
+        - verses_count
+        - name
+        - translation
+        - transliteration
+        - name_iast
+        - meaning
+        - summary
+    Slok:
+      type: object
+      properties:
+        _id:
+          type: string
+          description: >-
+            Unique identifier for the slok. Current records use
+            BG{chapter}.{verse}, for example BG1.1.
+        chapter:
+          type: integer
+          description: Chapter number of the slok.
+        verse:
+          type: integer
+          description: Verse number of the slok in the chapter.
+        slok:
+          type: string
+          description: Text of the slok.
+        transliteration:
+          type: string
+          description: Transliteration of the slok.
+        iast:
+          type: string
+          description: IAST transliteration of the slok.
+        speaker:
+          type: string
+          description: Speaker of the slok.
+        abhinav:
+          description: Commentary by Sri Abhinav Gupta.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEtSc'
+        adi:
+          description: Commentary by Swami Adidevananda.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEt'
+        anand:
+          description: Commentary by Sri Anandgiri.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        chinmay:
+          description: Commentary by Swami Chinmayananda.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryHc'
+        dhan:
+          description: Commentary by Sri Dhanpati.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        gambir:
+          description: Commentary by Swami Gambirananda.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEt'
+        jaya:
+          description: Commentary by Sri Jayatritha.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        madhav:
+          description: Commentary by Sri Madhavacharya.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        ms:
+          description: Commentary by Sri Madhusudan Saraswati.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        neel:
+          description: Commentary by Sri Neelkanth.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        prabhu:
+          description: >-
+            Commentary by A.C. Bhaktivedanta Swami Prabhupada. This field is
+            absent from some slok records.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEcEt'
+        purohit:
+          description: Commentary by Shri Purohit Swami.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEt'
+        puru:
+          description: Commentary by Sri Purushottamji.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        raman:
+          type: object
+          description: Commentary by Sri Ramanuja.
+          properties:
+            author:
+              type: string
+              description: Sri Ramanuja
+            et:
+              type: string
+              description: English translation of Sri Ramanuja's commentary.
+            sc:
+              type: string
+              description: Sri Ramanuja's Sanskrit commentary.
+          required:
+            - author
+            - et
+            - sc
+        rams:
+          description: Commentary by Swami Ramsukhdas.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryHcHt'
+        san:
+          description: Commentary by Dr. S. Sankaranarayan.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEt'
+        sankar:
+          description: Commentary by Sri Shankaracharya.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEtHtSc'
+        siva:
+          description: Commentary by Swami Sivananda.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryEcEt'
+        srid:
+          type: object
+          description: Commentary by Sri Sridhara Swami.
+          properties:
+            author:
+              type: string
+              description: Sri Sridhara Swami
+            sc:
+              type: string
+              description: Sri Sridhara Swami's Sanskrit commentary.
+          required:
+            - author
+            - sc
+        vallabh:
+          type: object
+          description: Commentary by Sri Vallabhacharya.
+          properties:
+            author:
+              type: string
+              description: Sri Vallabhacharya
+            sc:
+              type: string
+              description: Sri Vallabhacharya's Sanskrit commentary.
+          required:
+            - author
+            - sc
+        venkat:
+          description: Commentary by Vedantadeshikacharya Venkatanatha.
+          allOf:
+            - $ref: '#/components/schemas/CommentarySc'
+        tej:
+          description: Commentary by Swami Tejomayananda.
+          allOf:
+            - $ref: '#/components/schemas/CommentaryHt'
+      required:
+        - _id
+        - chapter
+        - verse
+        - slok
+        - transliteration
+        - iast
+        - speaker
+        - abhinav
+        - adi
+        - anand
+        - chinmay
+        - dhan
+        - gambir
+        - jaya
+        - madhav
+        - ms
+        - neel
+        - purohit
+        - puru
+        - raman
+        - rams
+        - san
+        - sankar
+        - siva
+        - srid
+        - vallabh
+        - venkat
+        - tej
+    CommentarySc:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        sc:
+          type: string
+          description: Sanskrit commentary.
+      required:
+        - author
+        - sc
+    CommentaryEt:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        et:
+          type: string
+          description: English translation of the commentary.
+      required:
+        - author
+        - et
+    CommentaryHc:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        hc:
+          type: string
+          description: Hindi commentary.
+      required:
+        - author
+        - hc
+    CommentaryEtSc:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        et:
+          type: string
+          description: English translation of the commentary.
+        sc:
+          type: string
+          description: Sanskrit commentary.
+      required:
+        - author
+        - et
+        - sc
+    CommentaryEcEt:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        ec:
+          type: string
+          description: English commentary by the author.
+        et:
+          type: string
+          description: English translation of the commentary.
+      required:
+        - author
+        - ec
+        - et
+    CommentaryHcHt:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        hc:
+          type: string
+          description: Hindi commentary.
+        ht:
+          type: string
+          description: Hindi translation of the commentary.
+      required:
+        - author
+        - hc
+        - ht
+    CommentaryEtHtSc:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        et:
+          type: string
+          description: English translation of the commentary.
+        ht:
+          type: string
+          description: Hindi translation of the commentary.
+        sc:
+          type: string
+          description: Sanskrit commentary.
+      required:
+        - author
+        - et
+        - ht
+        - sc
+    CommentaryHt:
+      type: object
+      properties:
+        author:
+          type: string
+          description: Author of the commentary.
+        ht:
+          type: string
+          description: Hindi translation of the commentary.
+      required:
+        - author
+        - ht
