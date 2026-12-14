@@ -1,23 +1,23 @@
 name: Validate OpenAPI schema
 
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+    pull_request:
+    push:
+        branches:
+            - main
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  validate-openapi:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.11"
-      - name: Install validation dependencies
-        run: python -m pip install -r TOOLS/requirements-openapi.txt
-      - name: Validate OpenAPI schemas against data
-        run: python -m TOOLS.validate_openapi
+    validate-openapi:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7.0.1
+            - uses: actions/setup-python@v7.1.0
+              with:
+                  python-version: "3.11"
+            - name: Install validation dependencies
+              run: python -m pip install -r TOOLS/requirements-openapi.txt
+            - name: Validate OpenAPI schemas against data
+              run: python -m TOOLS.validate_openapi
