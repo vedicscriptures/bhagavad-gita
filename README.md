@@ -30,31 +30,31 @@ It reports schema/data drift but does not modify the OpenAPI file; update
 ## Translation and commentary authors
 
 - Swami Tejomayananda
-- Swami Sivananda — *The Bhagavad Gita*
+- Swami Sivananda — _The Bhagavad Gita_
 - Shri Purohit Swami
 - Swami Chinmayananda
 - Dr. S. Sankaranarayan
-- Swami Adidevananda — *Śrī Rāmānuja Gītā Bhāṣya*, English translation of Rāmānuja’s commentary
-- Swami Gambirananda — *Bhagavad Gita with the Commentary of Sankaracarya*, English translation
-- Shri Madhavacharya — *Gītā Tātparya Nirṇaya*
+- Swami Adidevananda — _Śrī Rāmānuja Gītā Bhāṣya_, English translation of Rāmānuja’s commentary
+- Swami Gambirananda — _Bhagavad Gita with the Commentary of Sankaracarya_, English translation
+- Shri Madhavacharya — _Gītā Tātparya Nirṇaya_
 - Shri Anandgiri
-- Swami Ramsukhdas — *Śrīmad Bhagavadgītā — Sādhaka Sañjīvanī*
-- Shri Ramanuja — *Gītābhāṣya*
-- Shri Abhinav Gupta — *Gītārthasaṅgraha*
-- Shri Shankaracharya — *Bhagavadgītābhāṣya*
+- Swami Ramsukhdas — _Śrīmad Bhagavadgītā — Sādhaka Sañjīvanī_
+- Shri Ramanuja — _Gītābhāṣya_
+- Shri Abhinav Gupta — _Gītārthasaṅgraha_
+- Shri Shankaracharya — _Bhagavadgītābhāṣya_
 - Shri Jayatritha
 - Shri Vallabhacharya
-- Shri M. Saraswati — *Gūḍhārthadīpikā*
+- Shri M. Saraswati — _Gūḍhārthadīpikā_
 - Shri Shridhara Swami
 - Shri Dhanpati
 - Vedantadeshika
 - Shri Purushottamji
 - Shri Neelkanth
-- A.C. Bhaktivedanta Swami Prabhupada — *Bhagavad-gītā As It Is*
+- A.C. Bhaktivedanta Swami Prabhupada — _Bhagavad-gītā As It Is_
 
 ## Files and reuse
 
-The `chapter/` directory contains chapter summaries. The `slok/` directory holds the verse records, including the closing colophon for each chapter. Author entries distinguish Hindi translation (`ht`), English translation (`et`) and commentary where supplied. The [repository license](LICENSE) is GNU GPL v3. Consult the original edition for the terms of each attributed translation or commentary.
+Each chapter has a summary in `data/<chapter>/index.json`. Its numbered verses and closing colophon each have a file at `data/<chapter>/<verse>/index.json`. The website builds the chapter list from the individual summaries. Author entries distinguish Hindi translation (`ht`), English translation (`et`) and commentary where supplied. The [repository license](LICENSE) is GNU GPL v3. Consult the original edition for the terms of each attributed translation or commentary.
 
 The [companion API implementation](https://github.com/vedicscriptures/bhagavad-gita-api) also uses this collection.
 

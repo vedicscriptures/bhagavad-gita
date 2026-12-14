@@ -126,10 +126,12 @@ def main():
         if len(errors) < MAX_REPORTED_ERRORS:
             errors.append(message)
 
-    for directory, path in (("chapter", CHAPTER_PATH), ("slok", SLOK_PATH)):
-        data_files = sorted((ROOT / directory).glob("*.json"))
+    data = ROOT / "data"
+    patterns = (("*/index.json", CHAPTER_PATH), ("*/*/index.json", SLOK_PATH))
+    for pattern, path in patterns:
+        data_files = sorted(data.glob(pattern))
         if not data_files:
-            report_error(f"{directory}/: no JSON data files found")
+            report_error(f"data/{pattern}: no JSON data files found")
         for data_file in data_files:
             try:
                 record = json.loads(data_file.read_text(encoding="utf-8"))
@@ -153,7 +155,7 @@ def main():
             validate_response(path, source, record)
     validate_response(
         CHAPTERS_PATH,
-        "chapter/ collection",
+        "data/ chapter collection",
         [record for _, record in records[CHAPTER_PATH]],
     )
 
