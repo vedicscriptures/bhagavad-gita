@@ -1,4 +1,10 @@
 {
+    "reference": {
+        "work": "bhagavad-gita",
+        "chapter": 11,
+        "verse": 56,
+        "kind": "colophon"
+    },
     "_id": "BG11.56",
     "chapter": 11,
     "verse": 56,

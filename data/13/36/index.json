@@ -1,4 +1,10 @@
 {
+    "reference": {
+        "work": "bhagavad-gita",
+        "chapter": 13,
+        "verse": 36,
+        "kind": "colophon"
+    },
     "_id": "BG13.36",
     "chapter": 13,
     "verse": 36,

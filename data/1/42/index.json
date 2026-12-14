@@ -1,4 +1,9 @@
 {
+    "reference": {
+        "work": "bhagavad-gita",
+        "chapter": 1,
+        "verse": 42
+    },
     "_id": "BG1.42",
     "chapter": 1,
     "verse": 42,

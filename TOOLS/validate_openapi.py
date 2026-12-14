@@ -141,6 +141,8 @@ def main():
                     f"{error.colno}: invalid JSON: {error.msg}"
                 )
                 continue
+            if isinstance(record, dict):
+                record.pop("reference", None)
             records[path].append((str(data_file.relative_to(ROOT)), record))
 
     def validate_response(path, source, payload):

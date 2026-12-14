@@ -1,4 +1,10 @@
 {
+    "reference": {
+        "work": "bhagavad-gita",
+        "chapter": 10,
+        "verse": 43,
+        "kind": "colophon"
+    },
     "_id": "BG10.43",
     "chapter": 10,
     "verse": 43,

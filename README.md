@@ -56,6 +56,8 @@ It reports schema/data drift but does not modify the OpenAPI file; update
 
 Each chapter has a summary in `data/<chapter>/index.json`. Its numbered verses and closing colophon each have a file at `data/<chapter>/<verse>/index.json`. The website builds the chapter list from the individual summaries. Author entries distinguish Hindi translation (`ht`), English translation (`et`) and commentary where supplied. The [repository license](LICENSE) is GNU GPL v3. Consult the original edition for the terms of each attributed translation or commentary.
 
+Every index includes a `reference` with the work, chapter and verse address. The closing colophon is labelled there.
+
 The [companion API implementation](https://github.com/vedicscriptures/bhagavad-gita-api) also uses this collection.
 
 ## Looking to sponsor [Bhagavad Gita Api](https://vedicscriptures.github.io/)?

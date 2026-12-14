@@ -1,4 +1,10 @@
 {
+    "reference": {
+        "work": "bhagavad-gita",
+        "chapter": 17,
+        "verse": 29,
+        "kind": "colophon"
+    },
     "_id": "BG17.29",
     "chapter": 17,
     "verse": 29,
